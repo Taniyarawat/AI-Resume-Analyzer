@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <title>Resume Analysis</title>
+  </head>
+  <body>
+    <div class="container mt-5">
+      <h1>Resume Analysis</h1>
+      <div class="card mt-4 shadow">
+        <div class="card-body">
+          <h2>ATS SCORE</h2>
+          <h2>{{ats}}%</h2>
+          <div class="progress">
+            <div
+              class="progress-bar bg-success"
+              role="progressbar"
+              style="width: {{ ats }}% "
+            >
+              {{ats}}%
+            </div>
+          </div>
+          {% if strength=="Weak" %}
+          <div class="alert alert-danger mt-3">
+            <strong>Resume Strength: </strong> {{strength}}
+          </div>
+          {% elif strength=="Average" %}
+          <div class="alert alert-warning mt-3">
+            <strong>Resume Strength: </strong> {{strength}}
+          </div>
+          {% else %}
+          <div class="alert alert-success mt-3">
+            <strong>Resume Strength: </strong> {{strength}}
+          </div>
+          {% endif %}
+        </div>
+      </div>
+      <hr />
+      <div class="row mt-4">
+        <div class="col-md-6">
+          <div class="card shadow">
+            <div class="card-body">
+              <h3 class="text-success">&#9989;FOUND SKILLS</h3>
+              <ul>
+                {% for skill in found %}
+                <li>{{skill}}</li>
+                {% endfor %}
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card shadow">
+            <div class="card-body">
+              <h3 class="text-danger">&#10060;MISSING SKILLS</h3>
+              <ul>
+                {% for skill in missing %}
+                <li>{{skill}}</li>
+                {% endfor %}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <hr />
+      <div class="card mt-4 shadow">
+        <div class="card-body">
+          <h3>Resume Checklist</h3>
+          <ul>
+            {% for key,value in result.items() %}
+            <li>
+              {% if value %} &#9989;{{key}} Found {% else %} &#10060;{{key}}
+              Missing {% endif %}
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
